@@ -1,0 +1,7 @@
+{
+  "deadline_ms": 1000,
+  "timeout_ms": 200,
+  "initial_delay_ms": 100,
+  "max_delay_ms": 300,
+  "max_attempts": 5
+}
