@@ -29,3 +29,14 @@ Amounts are integer milliseconds. This models worst-case timeouts and no jitter,
 ## Credits
 
 AI-assisted portfolio starter. The example data is fictional.
+
+## Check recorded attempts without generating load
+
+Provide authorized local telemetry grouped by **request**, already reduced to an opaque ID and attempt timing/outcome. This process never sends requests or changes retry settings:
+
+```sh
+python3 measurements.py example.json - < measurements.ndjson
+python3 -m unittest discover -v
+```
+
+Each NDJSON record contains a unique nonsensitive `id` and an `attempts` array. Supply integer `start_ms` and `finish_ms` offsets from request start using the same exporter clock, and a `result` of success, error or timeout. A valid failed attempt is not itself a policy breach. Output checks deadline and timeout overruns, short backoff, attempts over the cap, and retries after success. Overlap, out-of-order times, duplicate IDs and malformed records are invalid. The process emits a flushed JSON result per record (up to 10,000 records, 256 KiB each); exit 0 clean, 1 policy findings, 2 invalid/empty data. This models a deterministic minimum backoff; do not reuse thresholds unmodified for jittered policies. Missing events, clock quality, idempotency and service load are not inferred. AI-assisted and tested with local example measurements, not production telemetry.

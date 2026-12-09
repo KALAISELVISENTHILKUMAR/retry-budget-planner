@@ -1,0 +1,2 @@
+{"id": "within-budget", "attempts": [{"start_ms": 0, "finish_ms": 10, "result": "error"}, {"start_ms": 110, "finish_ms": 111, "result": "success"}]}
+{"id": "backoff-too-soon", "attempts": [{"start_ms": 0, "finish_ms": 8, "result": "error"}, {"start_ms": 8, "finish_ms": 9, "result": "timeout"}]}
